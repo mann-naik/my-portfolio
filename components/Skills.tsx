@@ -36,7 +36,7 @@ const doorsData = [
     color: "bg-[#7c2d12]", // Deep orange
     borderColor: "border-orange-500/30",
     knob: "bg-zinc-300",
-    skills: ["Google GeminiStudent Ambassador"],
+    skills: ["Google Gemini Student Ambassador"],
   }
 ];
 

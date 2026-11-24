@@ -43,11 +43,11 @@ export const portfolioData = {
   projects: [
     {
       id: 1,
-      title: "In the Lab 🧪",
-      description: "Currently experimenting with modern web frameworks and AI integrations. I am building something special from the ground up—check back soon for the live demo.",
+      title: "ORACLE: THE AI AGENT",
+      description: "My new AI agent is officially live and you can check it out! It's designed to assist with a variety of tasks, from answering questions to providing recommendations. I'm excited to see how it can help users in their daily lives.",
       techStack: ["R&D", "UI/UX", "Brainstorming"],
-      githubUrl: "https://github.com/placeholder/project1",
-      liveUrl: "", 
+      githubUrl: "https://github.com/mann-naik/Oracle",
+      liveUrl: "https://oraclebymann.vercel.app/", 
       image: "/comingsoon.jpg", 
     },
     {
