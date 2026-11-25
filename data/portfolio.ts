@@ -48,7 +48,7 @@ export const portfolioData = {
       techStack: ["R&D", "UI/UX", "Brainstorming"],
       githubUrl: "https://github.com/mann-naik/Oracle",
       liveUrl: "https://oraclebymann.vercel.app/", 
-      image: "/comingsoon.jpg", 
+      image: "/oracle.jpg", 
     },
     {
       id: 2,
