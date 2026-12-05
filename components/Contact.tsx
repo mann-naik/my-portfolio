@@ -23,10 +23,12 @@ export default function Contact() {
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-          <a 
-            href={`mailto:${portfolioData.personal.email}`}
-            className="inline-flex items-center justify-center gap-2 bg-foreground text-background px-8 py-4 rounded-full font-medium hover:bg-zinc-200 transition-colors whitespace-nowrap"
-          >
+          <a
+  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${portfolioData.personal.email}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex items-center justify-center gap-2 bg-foreground text-background px-8 py-4 rounded-full font-medium hover:bg-zinc-200 transition-colors"
+>
             <Mail size={18} />
             Say Hello
           </a>

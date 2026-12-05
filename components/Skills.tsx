@@ -1,126 +1,117 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import SectionHeading from "./ui/SectionHeading";
-import { X } from "lucide-react";
+import { motion } from "framer-motion";
+import { Code2, Cpu, Layers, Sparkles } from "lucide-react";
 
-const doorsData = [
+const skillCategories = [
   {
     id: "web",
     title: "Web Development",
-    color: "bg-[#1e1b4b]", // Deep Indigo
-    borderColor: "border-indigo-500/30",
-    knob: "bg-amber-400",
+    icon: Code2,
+    spanClass: "md:col-span-7",
+    accentBorder: "hover:border-indigo-500/40",
+    glowClass: "from-indigo-500/10 via-transparent to-transparent",
+    badgeClass: "bg-indigo-500/10 text-indigo-200 border-indigo-500/20",
     skills: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Framer Motion"],
   },
   {
     id: "core",
     title: "Core & Logic",
-    color: "bg-[#064e3b]", // Deep Emerald
-    borderColor: "border-emerald-500/30",
-    knob: "bg-amber-400",
+    icon: Cpu,
+    spanClass: "md:col-span-5",
+    accentBorder: "hover:border-emerald-500/40",
+    glowClass: "from-emerald-500/10 via-transparent to-transparent",
+    badgeClass: "bg-emerald-500/10 text-emerald-200 border-emerald-500/20",
     skills: ["Python", "C Programming", "Data Structures", "Algorithms"],
   },
   {
     id: "arch",
     title: "Architecture",
-    color: "bg-[#4c1d95]", // Deep Violet
-    borderColor: "border-purple-500/30",
-    knob: "bg-zinc-300",
+    icon: Layers,
+    spanClass: "md:col-span-6",
+    accentBorder: "hover:border-purple-500/40",
+    glowClass: "from-purple-500/10 via-transparent to-transparent",
+    badgeClass: "bg-purple-500/10 text-purple-200 border-purple-500/20",
     skills: ["Git & GitHub", "Vercel Deployments", "System Design"],
   },
   {
     id: "cloud",
     title: "Cloud & Community",
-    color: "bg-[#7c2d12]", // Deep orange
-    borderColor: "border-orange-500/30",
-    knob: "bg-zinc-300",
+    icon: Sparkles,
+    spanClass: "md:col-span-6",
+    accentBorder: "hover:border-orange-500/40",
+    glowClass: "from-orange-500/10 via-transparent to-transparent",
+    badgeClass: "bg-orange-500/10 text-orange-200 border-orange-500/20",
     skills: ["Google Gemini Student Ambassador"],
-  }
+  },
 ];
 
 export default function Skills() {
-  const [activeDoor, setActiveDoor] = useState<string | null>(null);
-
-  const selectedDoor = doorsData.find(d => d.id === activeDoor);
-
   return (
-    <section id="skills" className="w-full relative min-h-screen pt-12 flex flex-col">
-      {!activeDoor && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Magic happens behind the doors</h2>
-          <p className="text-muted text-lg">Click a door to unlock the technologies I build with.</p>
-        </motion.div>
-      )}
+    <section id="skills" className="w-full py-16 md:py-24 flex flex-col">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.45 }}
+        className="mb-10 md:mb-12"
+      >
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3">
+          Skills & Stack
+        </h2>
+        <p className="text-muted text-base md:text-lg max-w-xl">
+          Tools, languages, and workflows I use to build and ship software.
+        </p>
+      </motion.div>
 
-    <div className="relative flex-1 w-full min-h-[50vh] flex items-center justify-center">
-        <AnimatePresence mode="wait">
-          {!activeDoor ? (
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 w-full">
+        {skillCategories.map((category, index) => {
+          const Icon = category.icon;
+
+          return (
             <motion.div
-              key="door-grid"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 w-full h-full pb-12"
+              key={category.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/60 p-5 sm:p-6 md:p-7 backdrop-blur-md transition-colors duration-300 ${category.spanClass} ${category.accentBorder}`}
             >
-              {doorsData.map((door) => (
-               <motion.div
-  key={door.id}
-  layoutId={`door-${door.id}`}
-  onClick={() => setActiveDoor(door.id)}
-className={`relative w-full aspect-[2/3] md:aspect-auto md:h-[28rem] cursor-pointer rounded-t-full rounded-b-sm border-x-4 md:border-x-8 border-t-4 md:border-t-8 border-b-0 ${door.borderColor} ${door.color} flex items-center justify-center group overflow-hidden shadow-2xl transition-transform hover:-translate-y-2 duration-300`}
->
-  {/* Decorative Door Panels */}
-  <div className="absolute inset-4 md:inset-6 border-2 border-black/20 rounded-t-full pointer-events-none" />
-  
-  {/* Stylized Door Knob */}
-  <div className={`absolute right-3 md:right-4 top-1/2 w-3 md:w-4 h-8 md:h-12 rounded-full ${door.knob} shadow-md shadow-black/80 group-hover:scale-110 transition-transform`} />
+              {/* Subtle top-left hover glow */}
+              <div
+                className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${category.glowClass} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
+              />
 
-  {/* Responsive Text Styling */}
-  <h3 className="text-xs sm:text-sm md:text-2xl font-bold text-white/90 -rotate-90 tracking-wider md:tracking-widest whitespace-nowrap drop-shadow-lg">
-    {door.title.toUpperCase()}
-  </h3>
-</motion.div>
-              ))}
-            </motion.div>
-          ) : (
-            <motion.div
-              key="open-door"
-              layoutId={`door-${activeDoor}`}
-              className={`absolute inset-0 z-50 ${selectedDoor?.color} ${selectedDoor?.borderColor} border-4 rounded-3xl p-8 md:p-16 flex flex-col shadow-2xl`}
-            >
-              <button 
-                onClick={() => setActiveDoor(null)}
-                className="absolute top-8 right-8 text-white/50 hover:text-white bg-black/20 p-3 rounded-full backdrop-blur-md transition-all hover:rotate-90 hover:bg-black/40"
-              >
-                <X size={28} />
-              </button>
-              
-              <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="text-4xl md:text-6xl font-bold text-white mb-12 mt-8 md:mt-0"
-              >
-                {selectedDoor?.title}
-              </motion.h2>
+              <div className="relative z-10 flex flex-col h-full justify-between gap-5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/90">
+                      <Icon size={19} />
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-semibold text-white">
+                      {category.title}
+                    </h3>
+                  </div>
 
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="flex flex-wrap gap-4"
-              >
-                {selectedDoor?.skills.map(skill => (
-                  <span key={skill} className="px-6 py-4 bg-black/40 border border-white/10 rounded-2xl text-xl font-medium text-white/90 shadow-xl backdrop-blur-md">
-                    {skill}
+                  <span className="text-xs font-medium text-white/40 tabular-nums">
+                    {String(category.skills.length).padStart(2, "0")}
                   </span>
-                ))}
-              </motion.div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className={`rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-transform duration-200 group-hover:translate-y-[-1px] ${category.badgeClass}`}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </motion.div>
-          )}
-        </AnimatePresence>
+          );
+        })}
       </div>
     </section>
   );

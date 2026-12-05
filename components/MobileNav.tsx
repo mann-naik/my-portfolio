@@ -18,7 +18,7 @@ export default function MobileNav() {
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 md:hidden">
-      <div className="flex items-center gap-2 px-4 py-3 bg-zinc-900/40 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl">
+      <div className="flex items-center gap-1.5 px-2.5 py-2 bg-zinc-950/75 backdrop-blur-xl border border-white/15 rounded-full shadow-2xl">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = active === item.href;
@@ -28,7 +28,7 @@ export default function MobileNav() {
               key={item.name}
               href={item.href}
               onClick={() => setActive(item.href)}
-              className={`relative p-3 rounded-full flex items-center justify-center transition-colors duration-300 ${
+              className={`relative p-2.5 rounded-full flex items-center justify-center transition-colors duration-300 ${
                 isActive ? "text-white" : "text-white/40 hover:text-white/70"
               }`}
             >
@@ -39,7 +39,7 @@ export default function MobileNav() {
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}
-              <Icon size={24} className="relative z-10" strokeWidth={isActive ? 2.5 : 2} />
+              <Icon size={20} className="relative z-10" strokeWidth={isActive ? 2.5 : 2} />
             </a>
           );
         })}

@@ -46,9 +46,6 @@ export default function Hero() {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6"
       >
-        <Link href="#projects" className="bg-foreground text-background px-8 py-3.5 rounded-full font-medium hover:bg-zinc-200 transition-colors">
-          View My Work
-        </Link>
         <Link href="#contact" className="px-8 py-3.5 rounded-full font-medium border border-border hover:bg-surface transition-colors text-foreground">
           Get In Touch
         </Link>
