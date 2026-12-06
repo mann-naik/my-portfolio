@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="min-h-screen w-full bg-background text-foreground selection:bg-blue-500/20">
       <Navbar />
-      <main className="w-full max-w-6xl mx-auto px-6 md:px-12 flex flex-col gap-20 md:gap-28 pb-20">
+      <main className="w-full max-w-6xl mx-auto px-6 md:px-12 flex flex-col gap-10 md:gap-14 pb-16">
         <Hero />
         <About />
         <Skills />
