@@ -1,16 +1,12 @@
-import React from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-// @ts-ignore Next.js handles CSS imports at build time.
-import "@/app/globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Mann Naik | Portfolio",
-  description: "Computer Science Engineering Student & Developer.",
+  description: "Second-year engineering student exploring modern web architecture and AI technologies.",
 };
 
 export default function RootLayout({
@@ -19,14 +15,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} min-h-screen flex flex-col relative`}>
-        <div className="fixed inset-0 -z-10 bg-background pointer-events-none" />
-        <Navbar />
-        <main className="flex-grow flex flex-col items-center w-full">
-          {children}
-        </main>
-        <Footer />
+    <html lang="en" className="scroll-smooth">
+      <body className={`${inter.className} bg-white text-zinc-950 antialiased selection:bg-blue-500/20`}>
+        {children}
       </body>
     </html>
   );

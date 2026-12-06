@@ -8,16 +8,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: "#050505",
-        foreground: "#FAFAFA",
-        muted: "#A1A1AA",
+        background: "#FFFFFF",
+        foreground: "#09090B",
+        muted: "#52525B",
         accent: {
-          DEFAULT: "#3B82F6",
-          glow: "rgba(59, 130, 246, 0.5)",
+          DEFAULT: "#2563EB",
+          glow: "rgba(37, 99, 235, 0.25)",
         },
-        surface: "#111111",
-        border: "#27272A",
-      }
+        surface: "#F4F4F5",
+        border: "#E4E4E7",
+      },
     },
   },
   plugins: [],
