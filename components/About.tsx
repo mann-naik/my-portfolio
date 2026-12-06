@@ -34,7 +34,7 @@ export default function About() {
   className="relative aspect-square md:aspect-[4/3] flex items-center justify-center drop-shadow-2xl"
 >
   <Image
-    src="/profile-cutout.png"
+    src="/profile.png"
     alt="Mann Naik"
     fill
     className="object-contain z-10"
