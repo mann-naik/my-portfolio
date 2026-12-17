@@ -76,7 +76,7 @@ To deploy your own version, connect your GitHub repository to Vercel and follow 
 
 🌐 Portfolio: https://mannnaik.vercel.app/
 📩 Email: mannnaik1508@gmail.com 
-📞 Call: 9274515805
+📞 Call: +91 9274515805
 
 📍 Location: Bilimora, Gujarat, India
 
