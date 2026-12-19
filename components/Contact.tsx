@@ -87,7 +87,7 @@ export default function Contact() {
         <div className="lg:col-span-5 flex flex-col justify-between gap-10">
           <div>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground mb-4">
-              Let&apos;s talk.
+              Get in Touch
             </h2>
             <p className="text-base sm:text-lg text-muted leading-relaxed max-w-md">
               Have a project, freelance idea, or collaboration in mind? Grab my
